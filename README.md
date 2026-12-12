@@ -4,7 +4,7 @@ Kipas pintar berbasis **ESP32** yang mengatur kecepatan putaran secara otomatis 
 
 **Developer:** Syarief Choirul Anwar
 
-![Prototype Smart Fan](docs/images/prototype-depan.jpg)
+![Prototype Smart Fan](assets/assets/prototype-depan.jpg)
 
 ---
 
@@ -35,7 +35,7 @@ Kipas pintar berbasis **ESP32** yang mengatur kecepatan putaran secara otomatis 
 
 Tiga masukan (PIR, DHT22, potensiometer) diproses ESP32, lalu menghasilkan dua keluaran: motor DC lewat L298N dengan sinyal PWM, dan tampilan LCD lewat I2C.
 
-![Diagram blok sistem](docs/images/diagram-blok.png)
+![Diagram blok sistem](assets/assets/diagram-blok.png)
 
 ### Pin yang Digunakan
 
@@ -52,7 +52,7 @@ Tiga masukan (PIR, DHT22, potensiometer) diproses ESP32, lalu menghasilkan dua k
 
 Catatan kelistrikan: adaptor 12 V masuk ke L298N, lalu keluaran 5 V L298N menyuplai ESP32 (pin VIN) dan PCF8574. PIR mendapat 3,3 V langsung dari ESP32 agar tetap aktif saat Deep Sleep. Resistor pull-up 10 kΩ dipasang antara GPIO 19 dan pin data DHT22.
 
-![Skematik sistem](docs/images/skematik.png)
+![Skematik sistem](assets/assets/skematik.png)
 
 ## Finite State Machine
 
@@ -72,16 +72,16 @@ Transisi utama:
 - `ActiveAutoState` ⇄ `ActivemanualState`: ADC potensiometer melewati ambang 50.
 - Mode aktif → `StateSleep`: tidak ada gerakan 60 detik.
 
-![State diagram FSM](docs/images/statechart-fsm.png)
+![State diagram FSM](assets/assets/statechart-fsm.png)
 
 <details>
 <summary>Flowchart, use case, dan sequence diagram</summary>
 
-![Flowchart sistem](docs/images/flowchart.png)
+![Flowchart sistem](assets/assets/flowchart.png)
 
-![Use case diagram](docs/images/use-case.png)
+![Use case diagram](assets/assets/use-case.png)
 
-![Sequence diagram](docs/images/sequence-diagram.png)
+![Sequence diagram](assets/assets/sequence-diagram.png)
 
 </details>
 
@@ -137,31 +137,31 @@ Semua skenario uji berjalan sesuai rancangan.
 
 | | |
 |:---:|:---:|
-| ![Uji PIR 1](docs/images/uji-pir-1.jpg) | ![Uji PIR 2](docs/images/uji-pir-2.jpg) |
+| ![Uji PIR 1](assets/assets/uji-pir-1.jpg) | ![Uji PIR 2](assets/assets/uji-pir-2.jpg) |
 
 **Sensor DHT22 dan tampilan LCD**
 
 | | |
 |:---:|:---:|
-| ![Uji DHT22 1](docs/images/uji-dht22-lcd-1.jpg) | ![Uji DHT22 2](docs/images/uji-dht22-lcd-2.jpg) |
+| ![Uji DHT22 1](assets/assets/uji-dht22-lcd-1.jpg) | ![Uji DHT22 2](assets/assets/uji-dht22-lcd-2.jpg) |
 
 **Tampilan LCD di tiap state**
 
 | Mode otomatis | Mode manual |
 |:---:|:---:|
-| ![LCD auto](docs/images/lcd-auto.jpg) | ![LCD manual](docs/images/lcd-manual.jpg) |
+| ![LCD auto](assets/assets/lcd-auto.jpg) | ![LCD manual](assets/assets/lcd-manual.jpg) |
 
 | StateValidasi (countdown 3 detik) | ActiveAutoState |
 |:---:|:---:|
-| ![LCD validasi](docs/images/lcd-validasi.jpg) | ![LCD auto 2](docs/images/lcd-auto-2.jpg) |
+| ![LCD validasi](assets/assets/lcd-validasi.jpg) | ![LCD auto 2](assets/assets/lcd-auto-2.jpg) |
 
 | ActivemanualState | StateSleep / masuk Deep Sleep (LCD mati, kipas berhenti) |
 |:---:|:---:|
-| ![LCD manual 2](docs/images/lcd-manual-2.jpg) | ![LCD sleep](docs/images/lcd-sleep.jpg) |
+| ![LCD manual 2](assets/assets/lcd-manual-2.jpg) | ![LCD sleep](assets/assets/lcd-sleep.jpg) |
 
 **Wake-up dari Deep Sleep**
 
-![Wake up](docs/images/lcd-wake-up.jpg)
+![Wake up](assets/assets/lcd-wake-up.jpg)
 
 ## Desain dan Prototype
 
@@ -171,25 +171,25 @@ Desain 3D dibuat lebih dulu sebagai acuan tata letak, lalu direalisasikan sebaga
 
 | | |
 |:---:|:---:|
-| ![Desain depan 1](docs/images/desain3d-depan-1.png) | ![Desain depan 2](docs/images/desain3d-depan-2.png) |
-| ![Desain belakang 1](docs/images/desain3d-belakang-1.png) | ![Desain belakang 2](docs/images/desain3d-belakang-2.png) |
-| ![Desain samping](docs/images/desain3d-samping.png) | ![Desain dalam](docs/images/desain3d-dalam.png) |
+| ![Desain depan 1](assets/assets/desain3d-depan-1.png) | ![Desain depan 2](assets/assets/desain3d-depan-2.png) |
+| ![Desain belakang 1](assets/assets/desain3d-belakang-1.png) | ![Desain belakang 2](assets/assets/desain3d-belakang-2.png) |
+| ![Desain samping](assets/assets/desain3d-samping.png) | ![Desain dalam](assets/assets/desain3d-dalam.png) |
 
 ### Prototype
 
 | Tampak depan | Tampak belakang |
 |:---:|:---:|
-| ![Prototype depan](docs/images/prototype-depan.jpg) | ![Prototype belakang](docs/images/prototype-belakang.jpg) |
+| ![Prototype depan](assets/assets/prototype-depan.jpg) | ![Prototype belakang](assets/assets/prototype-belakang.jpg) |
 
 | Tampak samping | Tampak dalam |
 |:---:|:---:|
-| ![Prototype samping](docs/images/prototype-samping.jpg) | ![Prototype dalam](docs/images/prototype-dalam.jpg) |
+| ![Prototype samping](assets/assets/prototype-samping.jpg) | ![Prototype dalam](assets/assets/prototype-dalam.jpg) |
 
 ### Rangkaian dan Software
 
 | Rangkaian hardware | Program di Arduino IDE |
 |:---:|:---:|
-| ![Hardware](docs/images/hardware-breadboard.jpg) | ![Arduino IDE](docs/images/software-arduino-ide.jpg) |
+| ![Hardware](assets/assets/hardware-breadboard.jpg) | ![Arduino IDE](assets/assets/software-arduino-ide.jpg) |
 
 ## Struktur Repositori
 
@@ -198,8 +198,8 @@ Desain 3D dibuat lebih dulu sebagai acuan tata letak, lalu direalisasikan sebaga
 ├── firmware/
 │   └── smart_fan/
 │       └── smart_fan.ino      # program utama ESP32 (FSM, PWM, Deep Sleep)
-├── docs/
-│   └── images/                # diagram, skematik, desain 3D, foto prototype dan pengujian
+├── assets/
+│   └── assets/                # diagram, skematik, desain 3D, foto prototype dan pengujian
 └── README.md
 ```
 
